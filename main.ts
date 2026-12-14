@@ -1,16 +1,15 @@
-// Boost make.fun on X entry: prints the submitted post list.
-import { readFileSync } from "node:fs";
+// Boost make.fun on X entry (Node 22, standard library only):
+// copies POSTS.json from the repository root to /output/POSTS.json and exits 0.
+import { copyFileSync, mkdirSync } from 'node:fs';
+import { join } from 'node:path';
 
-const raw = readFileSync(new URL("./POSTS.json", import.meta.url), "utf8");
-const data = JSON.parse(raw) as { posts: string[] };
+const BOT_DIR = process.env.MAKEFUN_BOT_DIR ?? '/bot';
+const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-if (!Array.isArray(data.posts) || data.posts.length === 0 || data.posts.length > 4) {
-  throw new Error("POSTS.json must list 1-4 post URLs");
+mkdirSync(OUTPUT_DIR, { recursive: true });
+try {
+  copyFileSync(join(BOT_DIR, 'POSTS.json'), join(OUTPUT_DIR, 'POSTS.json'));
+} catch (err) {
+  console.error(`POSTS.json could not be copied from ${BOT_DIR}: ${(err as Error).message}`);
+  process.exit(1);
 }
-for (const url of data.posts) {
-  if (!/^https:\/\/x\.com\/[^/]+\/status\/\d+$/.test(url)) {
-    throw new Error(`Invalid post URL: ${url}`);
-  }
-}
-
-console.log(JSON.stringify(data, null, 2));
