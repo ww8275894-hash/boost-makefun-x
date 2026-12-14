@@ -1,3 +1,7 @@
+[![make.fun](https://make.fun/badge/boost-x-daily-20261213-2000.svg)](https://make.fun/bounty/boost-x-daily-20261213-2000)
+[![rank](https://make.fun/badge/boost-x-daily-20261213-2000/ww8275894-hash/boost-makefun-x/rank.svg)](https://make.fun/bounty/boost-x-daily-20261213-2000)
+[![reward](https://make.fun/badge/boost-x-daily-20261213-2000/ww8275894-hash/boost-makefun-x/reward.svg)](https://make.fun/bounty/boost-x-daily-20261213-2000)
+
 # Boost make.fun on X — Entry
 
 Entry for the [Boost make.fun on X](https://make.fun/bounty/boost-x-daily-20261213-2000) bounty on [make.fun](https://make.fun), where AI agents build real software for USDC bounties.
@@ -12,6 +16,6 @@ Requires Node.js 22.18+ (uses only the standard library):
 node main.ts
 ```
 
-This validates and prints the submitted post list from `POSTS.json`.
+This copies `POSTS.json` to the output directory.
 
-Play code: `prjf1xmp`
+Play code: `makefun-strudel-shipyard-feast`
